@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MDAC Form Filler</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title-row">
+      <h1>MDAC Form Filler</h1>
+      <span id="saveStatus" class="save-status" title="Your details are kept in this browser between visits">Saved in this browser</span>
+    </div>
+    <div class="file-row">
+      <button id="openFileBtn" type="button" class="btn">Open details file…</button>
+      <button id="saveFileBtn" type="button" class="btn">Save details file…</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="importBar" class="bar warn" hidden></div>
+  </header>
+
+  <main>
+
+    <section class="block">
+      <div class="block-head">
+        <h2>Travellers <span id="travellerCount" class="hint"></span></h2>
+        <button id="addTravellerBtn" type="button" class="btn small">+ Add traveller</button>
+      </div>
+      <div id="travellers"></div>
+      <p id="noTravellers" class="empty" hidden>No travellers yet. Add one, or open a details file.</p>
+    </section>
+    <section class="block">
+      <h2>Trip &amp; accommodation <span class="hint">same for every traveller</span></h2>
+      <div id="tripFields" class="fields"></div>
+    </section>
+
+    <section class="block howto">
+      <h2>How filling works</h2>
+      <ol>
+        <li>Open the MDAC registration page in the current tab.</li>
+        <li>Choose the traveller at the bottom of this panel and press <b>Fill MDAC form</b>. Only the form fields are filled.</li>
+        <li>Check the form, drag the slider puzzle, then press the page's own <b>Submit</b>.</li>
+        <li>Tick <b>I've submitted this traveller's card</b> so you know who is done.</li>
+      </ol>
+      <p class="hint">This extension never presses Submit and never touches the slider puzzle.</p>
+    </section>
+
+    <section class="block danger-zone">
+      <button id="clearAllBtn" type="button" class="btn small ghost">Clear all details from this browser…</button>
+      <div id="clearBar" class="bar warn" hidden>
+        Remove the trip details and all travellers from this browser? Your saved JSON files are not affected.
+        <div class="bar-actions">
+          <button id="clearConfirmBtn" type="button" class="btn small danger">Remove all details</button>
+          <button id="clearCancelBtn" type="button" class="btn small">Keep them</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fillbar">
+    <label for="fillWho" class="fillbar-label">Fill the MDAC form for</label>
+    <div class="fillbar-row">
+      <select id="fillWho"></select>
+      <button id="fillBtn" type="button" class="btn primary">Fill MDAC form</button>
+    </div>
+    <div id="fillMsg" class="fillbar-msg"></div>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <datalist id="countryList"></datalist>
+  <datalist id="cityList"></datalist>
+
+  <script src="filler.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
